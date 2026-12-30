@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10191b">
+<title>The Architecture of Reality | Research Atlas</title>
+<style>
+:root{color-scheme:dark;--bg:#10191b;--surface:#172527;--line:#314444;--ink:#edf1ea;--muted:#a9bab5;--green:#a8e6bf;--gold:#e9bb80;--blue:#91b9ef;--r:19px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--green);text-underline-offset:3px} button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+header{position:sticky;top:0;z-index:10;background:#10191bf5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 28px}
+.brand{font-size:15px;font-weight:700;letter-spacing:.03em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo{width:29px;height:29px;border:1px solid var(--green);border-radius:50%;display:grid;place-items:center}.logo:before{content:"";width:13px;height:13px;border:1px solid var(--green);border-radius:50%;box-shadow:0 0 0 4px #a8e6bf25}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:var(--muted);font-size:14px;text-decoration:none}nav a:hover{color:var(--green)}
+main{max-width:1200px;margin:auto;padding:0 28px 70px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:62px 0 48px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--green);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:0 0 15px}
+h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em;line-height:1.08}
+h1{font-size:clamp(3rem,6.5vw,5.4rem);margin-bottom:22px}h2{font-size:clamp(2rem,4vw,3.15rem);margin-bottom:14px}
+h3{font-size:1.14rem;line-height:1.35;margin-bottom:8px}p{margin-bottom:14px}
+.lead{color:var(--muted);font-size:1.12rem;max-width:58ch} .action{display:inline-block;background:var(--green);color:#10251b;text-decoration:none;font-weight:750;padding:12px 20px;border-radius:10px;margin-top:8px}
+.hero-art{aspect-ratio:1;max-height:380px;display:grid;place-items:center;position:relative;border-radius:50%;background:radial-gradient(circle,#a8e6bf23 0,transparent 60%);overflow:hidden}
+.ring{position:absolute;border:1px solid #a8e6bf65;border-radius:50%;width:var(--size);height:var(--size)}
+.ring:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--green);top:0;left:49%;box-shadow:0 0 18px #a8e6bf}.ring:nth-child(2){transform:rotate(39deg)}.ring:nth-child(3){transform:rotate(-61deg)}.ring:nth-child(4){transform:rotate(128deg)}
+.core{width:18%;height:18%;border-radius:50%;background:radial-gradient(circle at 35% 40%,#e7f2b5,#7fb992 45%,#254a43 87%);box-shadow:0 0 45px #a8e6bf50}
+.art-label{position:absolute;bottom:2%;left:0;right:0;text-align:center;color:var(--muted);font-size:12px}
+section{padding:45px 0;border-bottom:1px solid var(--line)}.sub{color:var(--muted);max-width:75ch}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}.card p{color:var(--muted);font-size:.94rem;margin-bottom:0}.card .tag{color:var(--gold);font-size:12px;margin-bottom:10px;font-weight:650}.wide{grid-column:span 2}.quote{border-left:2px solid var(--green);padding:6px 0 6px 18px;font:1.5rem/1.4 Georgia,serif;margin:28px 0 0}
+.lab{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:24px;overflow:hidden;margin-top:22px}.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.scale-list{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}.chip{border:1px solid var(--line);border-radius:999px;background:#10191b;color:var(--muted);padding:9px 14px;min-height:44px}.chip[aria-pressed=true]{background:var(--green);color:#10251b;border-color:var(--green);font-weight:bold}
+.scale-visual{border-radius:14px;background:#10191b;min-height:280px;display:grid;place-items:center;position:relative;overflow:hidden}
+.nested{aspect-ratio:1;width:min(72%,240px);border:1px solid #8fb7bb66;border-radius:50%;display:grid;place-items:center;position:relative}.nested .inner{width:70%;aspect-ratio:1;border:2px solid var(--green);background:#a8e6bf12;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 30px #a8e6bf15}
+.inner .element{width:40%;aspect-ratio:1;border:1px dashed #e9bb80;border-radius:50%;display:grid;place-items:center}.element:after{content:"";width:35%;aspect-ratio:1;border-radius:50%;background:var(--gold)}
+.diagram-label{position:absolute;bottom:12px;left:8px;right:8px;text-align:center;font-size:12px;color:var(--muted)}
+.data-list{margin:0}.data-list dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:650;margin-top:12px}.data-list dd{margin:3px 0 0;color:var(--ink)}
+.sliders label{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);margin-top:14px}.sliders input{width:100%;accent-color:var(--green);min-height:32px}.sliders output{color:var(--green);font-variant-numeric:tabular-nums;font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.metric{padding:12px;border-radius:12px;background:#10191b}.metric span{font-size:12px;color:var(--muted);display:block}.metric strong{font-size:1.35rem;font-weight:650;font-variant-numeric:tabular-nums}
+canvas{display:block;width:100%;height:280px;background:#10191b;border-radius:12px}.legend{font-size:12px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}.legend b{color:var(--green)}.legend em{color:var(--gold);font-style:normal}
+.formula{font:1.35rem Georgia,serif;color:var(--green);padding:12px 0}.small{font-size:.86rem;color:var(--muted)}.note{border-left:2px solid var(--gold);padding-left:14px;color:var(--muted);font-size:.92rem;margin-top:18px}
+.road{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.road article{border-top:1px solid var(--line);padding:14px 0}.road p{font-size:.94rem;color:var(--muted);margin:0}
+.check button{display:block;width:100%;text-align:left;padding:12px;margin-top:8px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#10191b;color:var(--ink)}.check button[aria-pressed=true]{border-color:var(--green)}#feedback{min-height:52px;color:var(--green);margin-top:12px}
+footer{color:var(--muted);font-size:13px;padding-top:25px}
+@media(max-width:760px){.nav{padding:12px 16px;display:block}.brand{margin-bottom:9px}nav{gap:14px;overflow:auto;flex-wrap:nowrap;white-space:nowrap}main{padding:0 16px 40px}.hero{grid-template-columns:1fr;padding:36px 0;gap:12px}.hero-art{width:70%;margin:auto;max-height:260px}.grid,.split,.road{grid-template-columns:1fr}.wide{grid-column:auto}.card,.lab{padding:18px}.metrics{gap:6px}.metric{padding:8px}.metric strong{font-size:1.15rem}section{padding:36px 0}canvas{height:240px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="#top"><span class="logo" aria-hidden="true"></span> The Architecture of Reality</a><nav aria-label="Main navigation"><a href="#foundations">Founding ideas</a><a href="#scale">Scale explorer</a><a href="#flows">Flow laboratory</a><a href="#roadmap">Research roadmap</a></nav></div></header>
+<main id="top">
+<div class="hero"><div><p class="eyebrow">Research atlas · v0.1</p><h1>Reality,<br>across scales.</h1><p class="lead">Explore how matter, energy, life and organization emerge, interact and transform. Follow the evidence from the smallest systems to the largest structures.</p><a class="action" href="#scale">Start exploring →</a></div><div class="hero-art" aria-label="Conceptual illustration of nested systems"><div class="ring" style="--size:86%"></div><div class="ring" style="--size:67%"></div><div class="ring" style="--size:48%"></div><div class="ring" style="--size:31%"></div><div class="core"></div><div class="art-label">A conceptual view of nested organization</div></div></div>
+<section id="foundations"><p class="eyebrow">The intellectual starting point</p><h2>Founding ideas</h2><p class="sub">Seven threads of inquiry, connected by one goal: deep, legitimate understanding. These are motivations and research questions, not established project findings.</p>
+<div class="grid">
+<article class="card"><div class="tag">AI & science</div><h3>Intelligence as a catalyst</h3><p>Study how AI contributes to mathematics, physics, genetics and its own development. Distinguish real advances from extrapolations about a singularity.</p></article>
+<article class="card"><div class="tag">Physical foundations</div><h3>Understanding and engineering nature</h3><p>Follow the progression from observation to prediction, explanation and control. Evaluate gravity, propulsion and extraordinary claims against evidence.</p></article>
+<article class="card"><div class="tag">Complexity</div><h3>Worlds within worlds</h3><p>Explore how components form systems at successive scales. Identify real shared mechanisms rather than assuming every system is alike.</p></article>
+<article class="card"><div class="tag">Systems theory</div><h3>Where is the boundary?</h3><p>Ask where an organism ends and its environment begins. Study material exchanges, identity, feedback and emergent properties.</p></article>
+<article class="card"><div class="tag">Earth systems</div><h3>A coupled planet</h3><p>Explore biological, chemical, oceanic and atmospheric cycles, including the limits of Earth-as-organism analogies.</p></article>
+<article class="card"><div class="tag">Philosophy</div><h3>Interdependence and meaning</h3><p>Examine identity, impermanence, consciousness, religion and Buddhist philosophy without substituting spiritual interpretation for empirical evidence.</p></article>
+<article class="card wide"><div class="tag">Purpose</div><h3>Understanding, not confirmation</h3><p>Develop a coherent mental model through explanations, mathematics, experiments and counterexamples. Change our minds when evidence changes.</p></article>
+<article class="card"><div class="tag">Research discipline</div><h3>Evidence before certainty</h3><p>Separate established results, preliminary findings, hypotheses, analogies and speculation. Reproducibility matters more than novelty.</p></article>
+</div><p class="quote">Where does an individual organism end and its environment begin?</p></section>
+<section id="scale"><p class="eyebrow">Interactive lesson · Q-001</p><h2>Worlds within worlds</h2><p class="sub">Select a level to compare components, boundaries and mechanisms. This is a conceptual hierarchy, not a literal scale drawing or a proof of a universal law.</p>
+<div class="lab"><div id="scaleButtons" class="scale-list" role="group" aria-label="Choose a system"></div><div class="split"><div class="scale-visual" aria-hidden="true"><div class="nested"><div class="inner"><div class="element"></div></div></div><div class="diagram-label" id="diagramLabel">Environment · system · components</div></div><div aria-live="polite"><p class="eyebrow" id="scaleOrder"></p><h3 id="scaleTitle"></h3><dl class="data-list"><dt>Components</dt><dd id="parts"></dd><dt>Boundary</dt><dd id="boundary"></dd><dt>Dominant processes</dt><dd id="mechanism"></dd><dt>Limit of the analogy</dt><dd id="limit"></dd></dl></div></div></div>
+</section>
+<section id="flows"><p class="eyebrow">Interactive model · Q-001 / Q-002</p><h2>The flow laboratory</h2><p class="sub">A tank and an idealized cellular pool can share a mathematical model even though their physical mechanisms differ. Adjust input, removal and starting amount to explore the response.</p>
+<div class="lab"><div class="split"><div><h3>Linear stock-and-flow model</h3><div class="formula">dM/dt = I − kM</div><p class="small">M = amount (units), I = input (units/hour), k = removal rate (1/hour). The instantaneous removal flow is kM (units/hour).</p><div class="sliders"><label for="inflow">Input I <output id="iVal" for="inflow"></output></label><input type="range" id="inflow" min="0" max="20" step="1" value="10"><label for="rate">Removal k <output id="kVal" for="rate"></output></label><input type="range" id="rate" min="0" max="2" step=".05" value=".5"><label for="initial">Initial amount M₀ <output id="mVal" for="initial"></output></label><input type="range" id="initial" min="0" max="60" step="1" value="5"></div><button class="chip" id="reset" type="button">Reset model</button><p class="note">Assumes constant input, linear removal and a fixed system definition. Real biological systems may regulate transport nonlinearly; this is an educational model, not experimental data.</p></div><div><div class="metrics" aria-live="polite"><div class="metric"><span>Equilibrium</span><strong id="steady"></strong></div><div class="metric"><span>Relaxation time</span><strong id="tau"></strong></div><div class="metric"><span>Amount at 12 h</span><strong id="finalAmount"></strong></div></div><canvas id="chart" role="img" aria-label="Amount over time"></canvas><div class="legend"><b>— Amount (units)</b><em>– – Equilibrium</em><span>Time in hours</span></div><p id="interpret" class="small" aria-live="polite"></p></div></div></div>
+<div class="lab check"><h3>Check your understanding</h3><p>If a cell and a tank can be described by the same equation, what can we conclude?</p><button type="button" data-answer="wrong" aria-pressed="false">The cell and the tank are biologically equivalent.</button><button type="button" data-answer="right" aria-pressed="false">They share a mathematical structure under the stated assumptions.</button><button type="button" data-answer="wrong" aria-pressed="false">All natural systems must follow this equation.</button><p id="feedback" role="status">Choose an answer.</p></div>
+</section>
+<section id="roadmap"><p class="eyebrow">Learning & discovery</p><h2>Research roadmap</h2><p class="sub">Milestone-driven and flexible. The two tracks are human understanding and evidence-driven discovery. These are proposed areas, not completed research.</p><div class="road">
+<article><h3>Foundations</h3><p>Scientific method, evidence, uncertainty and verification.</p></article><article><h3>Patterns and boundaries</h3><p>Systems, feedback, stocks, flows and scale.</p></article><article><h3>Physical foundations</h3><p>Energy, thermodynamics, entropy, gravity and dynamics.</p></article><article><h3>Living systems</h3><p>Cells, metabolism, evolution, symbiosis and ecology.</p></article><article><h3>Planet to cosmos</h3><p>Earth cycles, stellar evolution and galactic structure.</p></article><article><h3>Mathematics of complexity</h3><p>Networks, information, scaling and phase transitions.</p></article><article><h3>AI for science</h3><p>Test evidence for discovery, prediction, explanation and AI improvement.</p></article><article><h3>Synthesis</h3><p>Connect mechanisms across domains; evaluate testable hypotheses and philosophy.</p></article></div></section>
+<footer>Educational portal · No external services, accounts, tracking or live scientific data. Models are illustrative; research records remain in Git. Version 0.1.</footer>
+</main>
+<script>
+"use strict";
+const levels=[
+["Molecules","Atomic and molecular","Atoms and interacting molecules","Distinguishable molecular structures and chosen reaction volumes","Chemical bonds, collisions, reactions and transport","A molecule is not a cell; a reaction alone does not imply life."],
+["Cells","Microscopic living systems","Membranes, molecular machinery and cellular contents","A membrane enabling selective exchange","Transport, metabolism and regulation","A cell's active regulation differs from a passive open container."],
+["Organisms","Multicellular or unicellular life","Cells, organs where applicable, and associated microbes","Body surfaces and regulated exchanges with surroundings","Metabolism, development, homeostasis and evolution","The microbiome complicates boundaries; organisms are not sealed systems."],
+["Ecosystems","Ecological systems","Organisms and their physical environment","A selected habitat or region with flows crossing it","Food webs, nutrient cycling, competition and cooperation","An ecosystem is not necessarily a single biological individual."],
+["Earth","Planetary system","Atmosphere, ocean, land, life and interior","The planetary system, exchanging energy with space","Radiation, circulation, geochemical cycles and biological feedback","Feedback does not establish agency, consciousness or literal organism status."],
+["Solar systems","Gravitational systems","Star, orbiting bodies and interplanetary material","A region defined by gravitational influence or a chosen model","Gravity, radiation, accretion and stellar evolution","Orbital dynamics and metabolism are different mechanisms."],
+["Galaxies","Galactic systems","Stars, gas, dust and dark matter","A diffuse extent defined by observation or a dynamical model","Gravity, star formation and exchanges with surroundings","Galactic change is not biological reproduction or natural selection."],
+["Cosmic web","Large-scale structure","Galaxies, clusters, filaments and voids","Model-defined regions of the observable large-scale distribution","Gravitational growth and cosmic expansion","A visual resemblance to cellular or neural networks is not evidence of shared function."]
+];
+const $=id=>document.getElementById(id);
+function chooseScale(index){const l=levels[index];document.querySelectorAll("#scaleButtons button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));["scaleTitle","scaleOrder","parts","boundary","mechanism","limit"].forEach((id,i)=>$(id).textContent=l[i]);$("diagramLabel").textContent=l[0]+" · conceptual boundary and parts";}
+levels.forEach((l,i)=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=l[0];b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>chooseScale(i));$("scaleButtons").append(b)});chooseScale(2);
+function amount(t,I,k,M0){return k===0?M0+I*t:I/k+(M0-I/k)*Math.exp(-k*t)}
+function format(n){return Number.isFinite(n)?n.toLocaleString("en-US",{maximumFractionDigits:2}):"—"}
+function draw(){
+const I=Number($("inflow").value),k=Number($("rate").value),M0=Number($("initial").value),eq=k>0?I/k:null,end=amount(12,I,k,M0);
+$("iVal").textContent=format(I)+" u/h";$("kVal").textContent=format(k)+" h⁻¹";$("mVal").textContent=format(M0)+" u";
+$("steady").textContent=k>0?format(eq)+" u":I===0?"Any M":"None";$("tau").textContent=k>0?format(1/k)+" h":"—";$("finalAmount").textContent=format(end)+" u";
+$("interpret").textContent=k===0?(I===0?"No input or removal: the amount stays constant.":"No removal: the amount grows linearly; no finite steady state."):(Math.abs(M0-eq)<1e-8?"The amount starts at equilibrium and stays there.":M0<eq?"The amount rises toward equilibrium.":"The amount falls toward equilibrium.")+" The graph shows the first 12 hours.";
+const cv=$("chart"),r=cv.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,3),w=r.width,h=r.height;if(w<1||h<1)return;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);const left=50,right=w-16,top=18,bottom=h-32;
+const max=Math.max(1,M0,end,eq===null?0:eq)*1.12;const X=t=>left+(right-left)*t/12,Y=m=>bottom-(bottom-top)*m/max;
+ctx.font="11px system-ui";ctx.textBaseline="middle";ctx.lineWidth=1;
+for(let i=0;i<=4;i++){const m=max*i/4,y=Y(m);ctx.strokeStyle="#314444";ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillStyle="#a9bab5";ctx.textAlign="right";ctx.fillText(format(m),left-6,y)}
+ctx.textAlign="center";for(let t=0;t<=12;t+=3){ctx.fillStyle="#a9bab5";ctx.fillText(String(t),X(t),bottom+17)}
+if(eq!==null){ctx.strokeStyle="#e9bb80";ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(left,Y(eq));ctx.lineTo(right,Y(eq));ctx.stroke();ctx.setLineDash([])}
+ctx.strokeStyle="#a8e6bf";ctx.lineWidth=2.5;ctx.beginPath();for(let i=0;i<=144;i++){const t=i/12,x=X(t),y=Y(amount(t,I,k,M0));if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();
+cv.setAttribute("aria-label","Modeled amount over 12 hours: initial "+format(M0)+", final "+format(end)+", equilibrium "+(eq===null?"not uniquely defined":format(eq))+" units.");
+}
+["inflow","rate","initial"].forEach(id=>$(id).addEventListener("input",draw));
+$("reset").addEventListener("click",()=>{ $("inflow").value=10;$("rate").value=.5;$("initial").value=5;draw()});
+window.addEventListener("resize",draw);draw();
+document.querySelectorAll(".check button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".check button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("feedback").textContent=b.dataset.answer==="right"?"Correct. Shared equations describe common structure, not identical mechanisms.":"Not quite. The equation is valid only under stated assumptions; test whether the mechanisms and predictions actually match."}));
+</script>
+</body>
+</html>
